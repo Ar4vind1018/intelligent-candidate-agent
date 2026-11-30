@@ -1,5 +1,26 @@
 
-# Candidate Information
+
+# Candidate Validation
+
+def validate_candidate(candidate):
+
+    required_fields = ["id", "name", "skills", "score"]
+
+    for field in required_fields:
+
+        if field not in candidate:
+            return False
+
+    if not isinstance(candidate["skills"], list):
+        return False
+
+    if not isinstance(candidate["score"], (int, float)):
+        return False
+
+    if candidate["score"] < 0 or candidate["score"] > 100:
+        return False
+
+    return True
 
 candidates = [
     {
